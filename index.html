@@ -96,14 +96,15 @@ s{color:var(--muted)}
 <script>
 /* ===== Configuração (preencher antes de publicar) ===== */
 const PIXEL_ID = "";       // pixel deste produto. Vazio = desligado
-const CHECKOUT_URL = "";   // link do checkout. Vazio = botão avisa "em breve"
+const CHECKOUT_URL = "https://pay.kiwify.com.br/PK10qXu";   // link do checkout. Vazio = botão avisa "em breve"
+const BI_URL = "/api/bi";  // quem recebe as etapas para o painel.html. Vazio = não mede
 const PRECO = "37";
 const GARANTIA = "30";     // dias. Tem que ser igual ao que está configurado no checkout
 
 /* ===== QUADROS CINZA: preencha aqui =====
    Ponha os arquivos na pasta /regra/midia e escreva o nome entre aspas. Ex.: video: "midia/video.mp4"
    Preenchido, o quadro cinza some e o conteúdo aparece. */
-const MOSTRAR_QUADROS = true;   // mude para false antes de anunciar: esconde os quadros que ainda estiverem vazios
+const MOSTRAR_QUADROS = false;   // mude para false antes de anunciar: esconde os quadros que ainda estiverem vazios
 const MIDIA = {
   resultado: "",   // quadro 1: vídeo curto na tela de resultado
   video: "",       // quadro 2: vídeo principal da oferta
@@ -114,14 +115,33 @@ const MIDIA = {
 };
 const HISTORIA = "";            // quadro 5: a história real. Pode usar <p>parágrafo</p>
 const DEPOIMENTOS = [];         // quadro 7. Ex.: [{texto:"...", nome:"Maria, 61 anos, Recife"}] só reais e autorizados
-const PAGINAS = ["","","","","","","",""];   // quadro 9: número da página de cada tópico, na ordem
-const VALORES = null;           // quadro 10. Ex.: {plano:"47",audio:"27",respostas:"27",bonus:"19"} só se vender separado por esse preço
+const PAGINAS = ["36", "15", "8", "24", "49", "46", "54", "61"];   // quadro 9: número da página de cada tópico, na ordem
+const VALORES = null;           // quadro 10. Ex.: {plano:"47",respostas:"27",bonus:"19"} só se vender separado por esse preço
 
 if (PIXEL_ID) {
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', PIXEL_ID); fbq('track', 'PageView');
 }
 const px=(n,d,std)=>{try{if(typeof fbq==="function")fbq(std?"track":"trackCustom",n,d||{});}catch(e){}};
+
+/* ===== BI: conta em que etapa cada visita chegou =====
+   Não envia nome, contato nem respostas. Abra o site com ?teste=1 uma vez para as suas visitas não contarem (?teste=0 volta a contar). */
+const BI=(()=>{
+  const qs=new URLSearchParams(location.search); let E={ja:[],q:0,t:Date.now(),f:0,e:"",m:""};
+  let sess="",fora=false;
+  try{ if(qs.has("teste")) qs.get("teste")==="0"?localStorage.removeItem("dn_teste"):localStorage.setItem("dn_teste","1"); fora=!!localStorage.getItem("dn_teste"); }catch(e){}
+  try{ sess=sessionStorage.getItem("dn_visita")||""; }catch(e){}
+  if(!sess){ sess="dn"+(Math.random().toString(36).slice(2)+"00000000").slice(0,8)+Date.now().toString(36).slice(-4); try{sessionStorage.setItem("dn_visita",sess);}catch(e){} }
+  try{ E=JSON.parse(sessionStorage.getItem("dn_etapa"))||E; }catch(e){}
+  let ref=""; try{ ref=document.referrer?new URL(document.referrer).hostname.replace(/^(www|l|lm|m)\./,""):""; }catch(e){}
+  const passo=(e,m)=>{
+    if(!e||!BI_URL||fora||E.ja.includes(e)||(qs.get("ver")==="oferta"&&!["oferta","fim","clique"].includes(e))) return; E.ja.push(e); E.q++; if(e==="fim")E.f=1; else E.e=e; if(m)E.m=m;
+    try{ sessionStorage.setItem("dn_etapa",JSON.stringify(E)); }catch(x){}
+    const b=JSON.stringify({s:sess,e:E.e,q:E.q,t:E.t,f:E.f,m:E.m,h:H,o:qs.get("utm_source")||ref||"direto",v:qs.get("utm_content")||"",d:matchMedia("(pointer:coarse)").matches||innerWidth<768?"celular":"computador",n:qs.get("ver")==="oferta"?"oferta":"teste"});
+    try{ if(!(navigator.sendBeacon&&navigator.sendBeacon(BI_URL,b))) fetch(BI_URL,{method:"POST",body:b,mode:"no-cors",keepalive:true}).catch(()=>{}); }catch(x){}
+  };
+  return {passo,sess,ligado:()=>!!BI_URL&&!fora};
+})();
 
 /* ===== Respostas e textos no masculino/feminino ===== */
 const R={};
@@ -209,6 +229,7 @@ function ir(n){
   prog.style.width=Math.round(100*i/(Q.length-2))+"%";
   voltar.style.visibility=i>0&&q.tipo!=="load"?"visible":"hidden";
   document.getElementById("topo").style.display=q.tipo==="oferta"?"none":"";
+  BI.passo(np>=0?"p"+(np+1):{info:"info",res:"res",oferta:"oferta"}[q.tipo]||"",q.tipo==="res"&&!agressao()?tipo():"");
   ({um:rUm,varios:rVarios,info:rInfo,load:rLoad,res:rRes,oferta:rOferta})[q.tipo](q);
   scrollTo(0,0);
 }
@@ -299,7 +320,7 @@ function rRes(){
   <button class="btn">Ver como esperar a vez {dele|dela}</button>`));
   app.querySelector(".btn").onclick=()=>ir(i+1);
 }
-function linkCheckout(){ if(!CHECKOUT_URL)return "#"; const u=new URL(CHECKOUT_URL); new URLSearchParams(location.search).forEach((v,k)=>{if(k!=="ver")u.searchParams.set(k,v);}); return u.toString(); }
+function linkCheckout(){ if(!CHECKOUT_URL)return "#"; const u=new URL(CHECKOUT_URL); new URLSearchParams(location.search).forEach((v,k)=>{if(k!=="ver")u.searchParams.set(k,v);}); if(BI.ligado()){u.searchParams.set("s1",BI.sess); if(!u.searchParams.has("src"))u.searchParams.set("src",BI.sess);} return u.toString(); }
 function rOferta(){
   px("ViewContent",{content_name:"Dona do Ninho",value:+PRECO,currency:"BRL"},true);
   const fez=!!R.procura,x=T[tipo()],cta=(id,x)=>`<a class="btn" href="${linkCheckout()}" data-botao="${id}">${x||"Quero parar de correr atrás"}</a>`;
@@ -319,13 +340,12 @@ function rOferta(){
    ${midia("video","Vídeo de apresentação",quadro(2,"Vídeo principal, de 60 a 90 segundos",["Quem grava: mãe de 50 a 65 anos, na cozinha, com luz de janela","Vertical, com legenda grande. Muita gente assiste sem som","Ordem: o “ok”, a migalha, a Regra do Ninho, o convite","Sem dizer que comprou, se ela não comprou"],true))}
    <p><b>Sem</b> implorar. <b>Sem</b> bloquear. <b>Sem</b> textão. <b>Sem</b> brigar com ninguém.</p>
    ${pediu?`<p>${pediu}</p>`:""}
-   ${midia("produto","Plano Dona do Ninho",quadro(3,"Imagem do produto",["Um celular com a capa do plano e um fone ao lado, para mostrar o áudio","Capa: “Dona do Ninho, 21 dias”, em letra grande","Quadrada, 1080 por 1080. Dá para fazer no Canva"]))}
-   <div class="card"><div class="preco">R$ ${PRECO}</div><p class="mini">Uma vez só, sem mensalidade. Chega na hora no seu e-mail.</p>${cta("topo")}<p class="mini">${GARANTIA} dias de garantia, e você fica com o material. Ninguém da sua família é avisado.</p></div>
+   ${midia("produto","Plano Dona do Ninho",quadro(3,"Imagem do produto",["Um celular mostrando a capa do plano, em uma mesa de cozinha","Capa: “Dona do Ninho, 21 dias”, em letra grande","Quadrada, 1080 por 1080. Dá para fazer no Canva"]))}
+   <div class="card"><div class="preco">R$ ${PRECO}</div><p class="mini">Uma vez só, sem mensalidade.</p>${cta("topo")}<p class="mini"><b>No Pix, o acesso chega na hora</b> no seu e-mail.</p><p class="mini">${GARANTIA} dias de garantia, e você fica com o material. Ninguém da sua família é avisado.</p></div>
    <div class="card"><h3>Vai tudo junto</h3><ul class="lista">
     <li><b>Plano Dona do Ninho, 21 dias</b><span>Um passo por dia, em 10 minutos.</span></li>
-    <li><b>O plano em áudio</b><span>Para ouvir lavando a louça.</span></li>
     <li><b>30 respostas prontas</b><span>Para grosseria, dinheiro, culpa, datas e silêncio.</span></li>
-    <li><b>Bônus: áudio da madrugada</b><span>Para quando vem o “onde foi que eu errei?”.</span></li>
+    <li><b>Bônus: carta da madrugada</b><span>Para ler quando vem o “onde foi que eu errei?”.</span></li>
     <li><b>Bônus: caderno de orações da mãe</b><span>Se não for da sua fé, é só pular.</span></li>
     <li><b>Bônus: e se {ele|ela} voltar?</b><span>Como receber sem começar tudo de novo.</span></li>
    </ul></div>
@@ -380,9 +400,9 @@ function rOferta(){
    <h2>Hoje à noite, a mão vai no celular de novo</h2>
    <p>Você sabe que vai. A diferença é saber de quem é a vez.</p>
    <div class="card"><h3>Tudo o que você leva</h3>
-   ${VALORES?`<ul class="simples"><li>Plano de 21 dias: R$ ${VALORES.plano}</li><li>Versão em áudio: R$ ${VALORES.audio}</li><li>30 respostas prontas: R$ ${VALORES.respostas}</li><li>Os 3 bônus: R$ ${VALORES.bonus}</li></ul>`:`<ul class="simples"><li>Plano de 21 dias</li><li>Versão em áudio</li><li>30 respostas prontas</li><li>Os 3 bônus</li></ul>`+quadro(10,"Preço de cada item separado",["Só preencha se você vender mesmo cada um por esse valor","Preço inventado é propaganda enganosa. Se não vender separado, deixe sem"])}
-   <div class="preco">R$ ${PRECO}</div><p class="mini">Por que só isso? Porque é digital: não tem papel, não tem frete e não tem mensalidade.</p>${cta("fim","Quero começar hoje à noite")}</div>
-   <div class="card"><h3>Garantia de ${GARANTIA} dias, e o plano fica com você</h3><p>Faça os 21 dias inteiros. Leia tudo, ouça os áudios, use as respostas.</p><p>Se achar que não valeu, mande um e-mail. A gente devolve os R$ ${PRECO}, sem perguntar o motivo, e você ainda fica com o material.</p></div>
+   ${VALORES?`<ul class="simples"><li>Plano de 21 dias: R$ ${VALORES.plano}</li><li>30 respostas prontas: R$ ${VALORES.respostas}</li><li>Os 3 bônus: R$ ${VALORES.bonus}</li></ul>`:`<ul class="simples"><li>Plano de 21 dias</li><li>30 respostas prontas</li><li>Os 3 bônus</li></ul>`+quadro(10,"Preço de cada item separado",["Só preencha se você vender mesmo cada um por esse valor","Preço inventado é propaganda enganosa. Se não vender separado, deixe sem"])}
+   <div class="preco">R$ ${PRECO}</div><p class="mini">Por que só isso? Porque é digital: não tem papel, não tem frete e não tem mensalidade.</p>${cta("fim","Quero começar hoje à noite")}<p class="mini"><b>No Pix, o acesso chega na hora</b> no seu e-mail.</p></div>
+   <div class="card"><h3>Garantia de ${GARANTIA} dias, e o plano fica com você</h3><p>Faça os 21 dias inteiros. Leia tudo e use as respostas.</p><p>Se achar que não valeu, mande um e-mail. A gente devolve os R$ ${PRECO}, sem perguntar o motivo, e você ainda fica com o material.</p></div>
   </section>
 
   <section data-secao="faq">
@@ -391,7 +411,7 @@ function rOferta(){
    <details><summary>“E se eu parar e {ele|ela} sumir de vez?”</summary><p>Esse medo é real, e ninguém pode garantir o contrário. Por isso o plano não manda sumir nem bloquear. Você avisa com carinho e muda aos poucos.</p></details>
    <details><summary>“O problema é a nora.” Ou o genro.</summary><p>Pode até ser. Mas nela você não manda. O plano trabalha o que está na sua mão, sem falar mal de ninguém.</p></details>
    <details><summary>“E se eu errei mesmo?”</summary><p>Toda mãe errou em alguma coisa. O plano mostra como reconhecer o que foi seu uma vez, com sinceridade, e não passar o resto da vida pagando.</p></details>
-   <details><summary>“Não sou boa com tecnologia.”</summary><p>Se você abre e-mail e WhatsApp, consegue. Chega um link no e-mail. Você toca e lê, ou toca e ouve.</p></details>
+   <details><summary>“Não sou boa com tecnologia.”</summary><p>Se você abre e-mail e WhatsApp, consegue. Chega um link no e-mail. Você toca e lê, com letra grande.</p></details>
    <details><summary>“Isso substitui psicólogo?”</summary><p>Não. É um material educativo. Se a tristeza estiver pesada demais, procure um psicólogo ou ligue 188 (CVV), de graça, 24 horas por dia.</p></details>
   </section>
   <section data-secao="ps">
@@ -401,12 +421,10 @@ function rOferta(){
   </section>
   <p class="rod">Conteúdo educativo. Não substitui acompanhamento psicológico, médico ou jurídico. Os resultados variam de pessoa para pessoa e nada aqui é garantia de reaproximação. Este site não faz parte do Facebook nem da Meta.</p>`));
   document.body.insertAdjacentHTML("beforeend",`<div class="fixa"><div><b>R$ ${PRECO}</b>${cta("barra","Quero o plano")}</div></div>`);
-  document.querySelectorAll("[data-botao]").forEach(a=>a.addEventListener("click",e=>{ if(!CHECKOUT_URL){e.preventDefault();a.textContent="Checkout em breve";return;} px("InitiateCheckout",{value:+PRECO,currency:"BRL"},true); }));
-  // O rastreio próprio lê as seções ao carregar, por isso entra só quando a oferta existe
-  carregaTrack();
+  document.querySelectorAll("[data-botao]").forEach(a=>a.addEventListener("click",e=>{ if(!CHECKOUT_URL){e.preventDefault();a.textContent="Checkout em breve";return;} BI.passo("clique"); px("InitiateCheckout",{value:+PRECO,currency:"BRL"},true); }));
+  const fim=document.querySelector('[data-secao="oferta"]');
+  if(fim&&"IntersectionObserver" in window){ const ob=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){BI.passo("fim");ob.disconnect();} },{rootMargin:"0px 0px -40% 0px"}); ob.observe(fim.querySelector(".card:last-child")||fim); }
 }
-let trk=false;
-function carregaTrack(){ if(trk||/^(localhost|127\.0\.0\.1|)$/.test(location.hostname))return; trk=true; const s=document.createElement("script"); s.src="/track.js"; document.body.append(s); }
 /* ?ver=oferta abre direto na página de venda */
 ir(new URLSearchParams(location.search).get("ver")==="oferta"?Q.length-1:0);
 </script>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>BI | Dona do Ninho</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f6f4;--card:#fff;--ink:#1c2b27;--muted:#55655f;--line:#d3ddd8;--bar:#2f7d68;--trilho:#e6eeea;--alerta:#a8380f;--alerta-bg:#fbeae3}
+@media(prefers-color-scheme:dark){:root{--bg:#121816;--card:#1b2320;--ink:#eaf1ee;--muted:#a3b3ad;--line:#33403b;--bar:#4a9c85;--trilho:#26302c;--alerta:#ff9d78;--alerta-bg:#3a2219}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 system-ui,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 4px}
+.mini{font-size:13px;color:var(--muted);margin:0}
+.per{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 14px inherit;font-family:inherit;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--bar);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}
+.kpis .card{margin:0;padding:14px}
+.kpis b{display:block;font-size:27px;line-height:1.2;margin:2px 0}
+.aviso{background:var(--alerta-bg);border-color:transparent}
+.aviso b{color:var(--alerta)}
+.et{display:grid;grid-template-columns:minmax(120px,240px) 1fr 104px;gap:4px 12px;align-items:center;padding:5px 0}
+.et .tr{height:20px;background:var(--trilho);border-radius:4px}
+.et .br{height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.et .n{text-align:right}.et .n span{color:var(--muted);font-size:13px}
+.et .q{grid-column:2/4;font-size:13px;color:var(--alerta);font-weight:600}
+.dias{display:flex;gap:2px;align-items:flex-end;height:130px;margin-top:14px;border-bottom:1px solid var(--line)}
+.dias div{flex:1;max-width:34px;height:100%;display:flex;align-items:flex-end}
+.dias i{display:block;width:100%;background:var(--bar);border-radius:4px 4px 0 0}
+.dias div:hover i{opacity:.75}
+.eixo{display:flex;justify-content:space-between}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 14px}
+.rol{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:8px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;font-weight:600;color:var(--muted)}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:130px}
+tr:last-child td{border:0}
+#dica{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;display:none;z-index:9;white-space:pre}
+@media(max-width:560px){.et{grid-template-columns:1fr 104px}.et .nm{grid-column:1}.et .n{grid-column:2;grid-row:1}.et .tr{grid-column:1/3}.et .q{grid-column:1/3}}
+</style></head><body><main>
+<header><div><h1>Dona do Ninho</h1><p class="mini" id="quando">Carregando os números</p></div>
+<div class="per" role="group" aria-label="Período">
+<button data-p="hoje">Hoje</button><button data-p="ontem">Ontem</button><button data-p="7">7 dias</button><button data-p="30">30 dias</button><button data-p="tudo">Tudo</button><button id="at">Atualizar</button></div></header>
+<div id="tela"></div></main><div id="dica"></div>
+<script>
+var BI_URL = "/api/bi";
+var CHAVE = "", per = "7", pedido = 0;
+// A senha vem no link, depois do #, e fica guardada só neste aparelho
+try {
+  if (location.hash.indexOf("#k=") === 0) { localStorage.setItem("dn_painel", location.hash.slice(3)); history.replaceState(null, "", location.pathname); }
+  CHAVE = localStorage.getItem("dn_painel") || "";
+} catch (e) { CHAVE = location.hash.slice(3); }
+var GANCHOS = {1:"Bom dia e “ok”",2:"Só aparece pelo Pix",3:"Desafio dos 3 dias",4:"Casou, virou visita",5:"Doce com todos, patada em você",6:"1 em cada 10",7:"Mendigar o amor",8:"Frase para o dinheiro",9:"Netos e babá",10:"Agora não posso"};
+var MIG = {ok:"Do “Ok”",pix:"Do Pix",culpa:"Da Culpa",visita:"Da Visita",grito:"Do Grito",lembranca:"Da Lembrança"};
+var $ = function (i) { return document.getElementById(i); };
+var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+var num = function (n) { return Number(n).toLocaleString("pt-BR"); };
+var pc = function (a, b) { return b ? (100 * a / b).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%" : "0%"; };
+var rs = function (c) { return (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); };
+var dd = function (d) { return d.slice(8) + "/" + d.slice(5, 7); };
+
+// Painel montado e zerado, para quando ainda não há visita
+function vazio() {
+  var l = function (n) { return { nome: n, visitas: 0, terminou: 0, clique: 0, compra: 0 }; }, dias = [];
+  for (var i = 6; i >= 0; i--) dias.push({ dia: new Date(Date.now() - i * 864e5).toLocaleDateString("sv-SE"), visitas: 0, vendas: 0, centavos: 0 });
+  return { atualizado: "", dias: dias, k: { visitas: 0, diretas: 0, terminou: 0, oferta: 0, fim: 0, clique: 0, vendas: 0, extras: 0, centavos: 0, devolvidas: 0, esperando: 0, semVisita: 0 },
+    funil: ["Abriu o teste", "Respondeu a pergunta 1", "Respondeu a pergunta 2", "Respondeu a pergunta 3", "Respondeu a pergunta 4", "Respondeu a pergunta 5", "Respondeu a pergunta 6", "Passou da explicação da migalha", "Respondeu a pergunta 7", "Respondeu a pergunta 8", "Viu o resultado", "Abriu a oferta", "Foi para o checkout", "Comprou"].map(function (n) { return { nome: n, n: 0 }; }),
+    grupos: { gancho: Object.keys(GANCHOS).map(l), migalha: Object.keys(MIG).map(l), origem: ["instagram", "tiktok", "direto"].map(l), video: ["reel01", "reel02", "reel03"].map(l), aparelho: ["celular", "computador"].map(l) } };
+}
+function zerado(msg) { mostrar(vazio()); $("quando").textContent = msg; }
+
+function buscar() {
+  var meu = ++pedido;
+  document.querySelectorAll("[data-p]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.p === per); });
+  if (!CHAVE) { zerado("Painel zerado. Para ver os números, abra pelo link completo, com a senha no final."); return; }
+  if (!$("tela").innerHTML) mostrar(vazio());
+  $("quando").textContent = "Carregando os números";
+  fetch(BI_URL + "?p=" + per, { headers: { "x-painel": CHAVE } }).then(function (x) { return x.json(); }).then(function (r) {
+    if (meu !== pedido) return;
+    if (r.erro) return zerado(r.erro);
+    if (!r.k.visitas && !r.k.vendas && !r.k.extras) return zerado("Ainda sem visitas neste período. Atualizado em " + r.atualizado);
+    mostrar(r);
+  }).catch(function () { if (meu === pedido) $("quando").textContent = "Não carregou. Os números abaixo podem não ser os de agora. Aperte Atualizar."; });
+}
+function kpi(t, v, s) { return '<div class="card"><p class="mini">' + t + "</p><b>" + v + '</b><p class="mini">' + s + "</p></div>"; }
+function tabela(tit, sub, linhas, nome) {
+  if (!linhas.length) return '<div class="card"><h2>' + tit + '</h2><p class="mini">' + sub + " Ainda sem dados neste período.</p></div>";
+  return '<div class="card"><h2>' + tit + '</h2><p class="mini">' + sub + '</p><div class="rol"><table><thead><tr><th scope="col">Nome</th><th scope="col">Visitas</th><th scope="col">Terminou</th><th scope="col">Checkout</th><th scope="col">Compras</th></tr></thead><tbody>' +
+    linhas.map(function (x) { return "<tr><td>" + esc(nome ? nome(x.nome) : x.nome) + "</td><td>" + num(x.visitas) + "</td><td>" + pc(x.terminou, x.visitas) + "</td><td>" + pc(x.clique, x.visitas) + "</td><td>" + num(x.compra) + "</td></tr>"; }).join("") + "</tbody></table></div></div>";
+}
+function mostrar(r) {
+  var k = r.k, f = r.funil, h = "";
+  $("quando").textContent = "Atualizado em " + r.atualizado;
+  h += '<div class="kpis">' + kpi("Visitas", num(k.visitas), k.diretas ? num(k.diretas) + " direto na oferta" : "pessoas no site") +
+    kpi("Terminaram o teste", pc(k.terminou, k.visitas - k.diretas), num(k.terminou) + " pessoas") +
+    kpi("Foram ao checkout", pc(k.clique, k.oferta), num(k.clique) + " de " + num(k.oferta) + " na oferta") +
+    kpi("Vendas", num(k.vendas), pc(k.vendas, k.visitas) + " das visitas") +
+    kpi("Faturamento", rs(k.centavos), "antes das taxas") +
+    kpi("Levaram o Datas sem dor", pc(k.extras, k.vendas), num(k.extras) + (k.extras === 1 ? " pessoa" : " pessoas")) + "</div>";
+  // Maior perda do começo até a oferta. Da oferta para o checkout sempre sai muita gente, por isso fica no quadro de cima
+  var pior = -1, maior = 0;
+  for (var i = 1; i < f.length - 2; i++) { var q = f[i - 1].n >= 20 ? 1 - f[i].n / f[i - 1].n : 0; if (q > maior) { maior = q; pior = i; } }
+  if (pior > 0) h += '<div class="card aviso"><b>Maior perda até a oferta: ' + pc(f[pior - 1].n - f[pior].n, f[pior - 1].n) + '</b> das pessoas saem entre “' + f[pior - 1].nome + "” e “" + f[pior].nome + "”. Comece mexendo aí.</div>";
+  else if (k.visitas) h += '<div class="card"><p class="mini">Com menos de 20 pessoas por etapa, os números ainda mudam muito. Espere mais visitas antes de mexer no site.</p></div>';
+  var topo = f[0].n;
+  h += '<div class="card"><h2>Passagem no funil</h2><p class="mini">Quantas pessoas chegaram em cada etapa, e quanto isso é do total que abriu o teste.</p>' +
+    f.map(function (e, i) {
+      var ant = i ? f[i - 1].n : 0, saiu = ant - e.n;
+      return '<div class="et" tabindex="0" data-d="' + esc(e.nome + "\n" + num(e.n) + " pessoas" + (i ? "\nPassaram da etapa anterior: " + pc(e.n, ant) + "\nSaíram aqui: " + num(saiu) : "")) + '"><span class="nm">' + e.nome + '</span><div class="tr"><div class="br" style="width:' + (topo ? 100 * e.n / topo : 0) + '%"></div></div><span class="n">' + num(e.n) + " <span>" + pc(e.n, topo) + "</span></span>" +
+        (i === pior ? '<span class="q">Maior perda até a oferta: saíram ' + num(saiu) + "</span>" : "") + "</div>";
+    }).join("") + '<p class="mini" style="margin-top:8px">Rolaram a oferta até a garantia: ' + num(k.fim) + ". Pix gerado e ainda não pago: " + num(k.esperando) + ". Devoluções: " + num(k.devolvidas) + "." +
+    (k.semVisita ? " Vendas que não deu para ligar a uma visita: " + num(k.semVisita) + ". Elas contam no total, mas não na barra." : "") + "</p></div>";
+  if (r.dias.length) {
+    var mx = Math.max.apply(null, r.dias.map(function (d) { return d.visitas; }));
+    h += '<div class="card"><h2>Visitas por dia</h2><p class="mini">Dia mais cheio: ' + num(mx) + (mx === 1 ? ' visita.' : ' visitas.') + ' Passe o dedo ou o mouse para ver as vendas.</p><div class="dias">' +
+      r.dias.map(function (d) { return '<div tabindex="0" data-d="' + dd(d.dia) + "\n" + num(d.visitas) + " visitas\n" + num(d.vendas) + " vendas\n" + rs(d.centavos) + '"><i style="height:' + 100 * d.visitas / (mx || 1) + '%"></i></div>'; }).join("") +
+      '</div><div class="eixo mini" style="max-width:' + Math.max(90, r.dias.length * 36) + 'px"><span>' + dd(r.dias[0].dia) + "</span><span>" + (r.dias.length > 1 ? dd(r.dias[r.dias.length - 1].dia) : "") + '</span></div><details><summary class="mini">Ver em tabela</summary><div class="rol"><table><tr><th>Dia</th><th>Visitas</th><th>Vendas</th><th>Faturamento</th></tr>' +
+      r.dias.slice().reverse().map(function (d) { return "<tr><td>" + dd(d.dia) + "</td><td>" + num(d.visitas) + "</td><td>" + num(d.vendas) + "</td><td>" + rs(d.centavos) + "</td></tr>"; }).join("") + "</table></div></details></div>";
+  }
+  var g = r.grupos;
+  h += '<div class="duas">' + tabela("Por título do teste", "Qual das 10 aberturas segura mais.", g.gancho, function (n) { return n + ". " + (GANCHOS[n] || ""); }) +
+    tabela("De onde vieram", "Instagram, TikTok, direto.", g.origem) + tabela("Por vídeo", "Só conta quando o link leva o nome do vídeo.", g.video) +
+    tabela("Por migalha", "Qual resultado compra mais.", g.migalha, function (n) { return MIG[n] || n; }) + tabela("Aparelho", "Celular ou computador.", g.aparelho) + "</div>";
+  $("tela").innerHTML = h;
+}
+document.querySelector(".per").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; if (b.dataset.p) per = b.dataset.p; buscar(); };
+function dica(e) {
+  var a = e.target.closest && e.target.closest("[data-d]"), d = $("dica");
+  if (!a) { d.style.display = "none"; return; }
+  d.textContent = a.dataset.d; d.style.display = "block";
+  var c = a.getBoundingClientRect(), x = e.clientX || c.left + c.width / 2, y = e.clientY || c.top;
+  d.style.left = Math.max(6, Math.min(x + 12, innerWidth - d.offsetWidth - 6)) + "px"; d.style.top = Math.max(6, y - d.offsetHeight - 10) + "px";
+}
+document.addEventListener("pointermove", dica); document.addEventListener("pointerdown", dica); document.addEventListener("focusin", dica);
+buscar();
+</script></body></html>
