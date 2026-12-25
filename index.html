@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teste para mães de filhos adultos | Dona do Ninho</title>
+<meta name="robots" content="noindex">
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#1c2b27;--muted:#55655f;--line:#d3ddd8;--main:#1f5a4b;--main-d:#164237;--soft:#e2ece7;--cta:#b8431f;--cta-d:#98350f;--sent:#dcefe0;--display:'Source Serif 4',Georgia,serif;--body:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--body)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 16px}
+.topin{max-width:508px;margin:0 auto}
+.linha{display:flex;align-items:center;gap:8px;min-height:44px}
+.back{background:none;border:0;font:600 16px var(--body);color:var(--main);cursor:pointer;min-height:44px;padding:0 10px 0 0;visibility:hidden}
+.passo{margin-left:auto;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog span{display:block;height:100%;width:0;background:var(--main);transition:width .3s}
+main{max-width:540px;margin:0 auto;padding:12px 16px 110px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.18;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(27px,7.4vw,36px)}
+h1 em{font-style:normal;color:var(--main)}
+h2{font-size:clamp(25px,6.6vw,31px)}
+h3{font-size:21px}
+p{margin:0 0 14px}
+.sub{color:var(--muted);margin-bottom:18px}
+section{margin:0 0 40px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 10px;font:500 18px/1.35 var(--body);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--main)}
+.opt .ck{flex:0 0 24px;height:24px;border:2px solid #8ea39b;border-radius:50%}
+.opt.multi .ck{border-radius:6px}
+.opt.sel{border-color:var(--main);background:var(--soft)}
+.opt.sel .ck{background:var(--main);border-color:var(--main);box-shadow:inset 0 0 0 4px var(--soft)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;background:var(--cta);color:#fff;border:0;border-radius:12px;padding:18px 16px;margin:18px 0 8px;font:700 19px/1.25 var(--body);cursor:pointer}
+.btn:hover{background:var(--cta-d)}
+.btn:disabled{background:#c9d2ce;color:#5d6b66;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 16px}
+.card>:last-child{margin-bottom:0}
+/* conversa */
+.chat{background:#e6ddd0;border-radius:14px;padding:16px 14px;margin:0 0 20px;font-size:16px;line-height:1.4}
+.chat .dia{text-align:center;font-size:13px;color:#5c564c;margin:0 0 8px}
+.b{width:fit-content;max-width:84%;background:var(--sent);border-radius:12px 12px 2px 12px;padding:9px 12px;margin:0 0 8px auto}
+.b small{display:block;text-align:right;font-size:12px;color:#4f6656;margin-top:2px}
+.b.ele{margin:0 auto 8px 0;background:#fff;border-radius:12px 12px 12px 2px}
+.b.del{background:#f4f1ea;color:#6a655b;font-style:italic}
+.chat .b:last-child{margin-bottom:0}
+.tipo{background:var(--main);color:#fff;border-radius:14px;padding:22px 20px;margin:0 0 16px}
+.tipo p{margin:0;opacity:.95}
+.tipo h2{margin:4px 0 8px}
+.peso{height:12px;background:var(--line);border-radius:8px;overflow:hidden;margin:4px 0 8px}
+.peso span{display:block;height:100%;background:var(--cta)}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{padding:14px 0;border-top:1px solid var(--line)}
+.lista li:first-child{border-top:0;padding-top:0}
+.lista b{display:block}
+.lista span{color:var(--muted);font-size:17px}
+.simples{margin:0;padding-left:22px}.simples li{margin-bottom:10px}
+.preco{font:700 54px/1 var(--display);margin:6px 0 4px}
+.mini{font-size:15px;color:var(--muted)}
+.carrega li{padding:8px 0;color:var(--muted)}
+.carrega li.ok{color:var(--ink);font-weight:600}
+.carrega{list-style:none;padding:0}
+.carrega li:before{content:"○ "}.carrega li.ok:before{content:"✓ ";color:var(--main)}
+details{border-top:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;padding:12px 0}
+.fixa{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:6}
+.fixa div{max-width:540px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.fixa b{font:700 24px var(--display);white-space:nowrap}
+.fixa .btn{margin:0;padding:14px 10px;font-size:17px}
+.rod{font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.q{background:#d4d7d6;border:2px dashed #7d8583;border-radius:12px;padding:18px;margin:0 0 14px;color:#2b302e;font-size:16px;line-height:1.45;display:flex;flex-direction:column;justify-content:center}
+.q b.n{font-size:14px;color:#4a504e;margin-bottom:6px}
+.q strong{font-size:18px;margin-bottom:6px}
+.q ul{margin:6px 0 0;padding-left:20px}.q li{margin-bottom:4px}
+.q.alto{min-height:300px}
+.midia{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 14px;background:#111}
+.pg{background:#d4d7d6;color:#2b302e!important;border-radius:4px;padding:0 6px;font-size:14px!important;white-space:nowrap}
+.depo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 12px}.depo p{margin:0 0 8px}
+s{color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top" id="topo"><div class="topin">
+  <div class="linha"><button class="back" id="voltar">Voltar</button><span class="passo" id="passo"></span></div>
+  <div class="prog"><span id="prog"></span></div>
+</div></header>
+<main id="app" aria-live="polite"></main>
+
+<script>
+/* ===== Configuração (preencher antes de publicar) ===== */
+const PIXEL_ID = "";       // pixel deste produto. Vazio = desligado
+const CHECKOUT_URL = "";   // link do checkout. Vazio = botão avisa "em breve"
+const PRECO = "37";
+const GARANTIA = "30";     // dias. Tem que ser igual ao que está configurado no checkout
+
+/* ===== QUADROS CINZA: preencha aqui =====
+   Ponha os arquivos na pasta /regra/midia e escreva o nome entre aspas. Ex.: video: "midia/video.mp4"
+   Preenchido, o quadro cinza some e o conteúdo aparece. */
+const MOSTRAR_QUADROS = true;   // mude para false antes de anunciar: esconde os quadros que ainda estiverem vazios
+const MIDIA = {
+  resultado: "",   // quadro 1: vídeo curto na tela de resultado
+  video: "",       // quadro 2: vídeo principal da oferta
+  produto: "",     // quadro 3: imagem do produto
+  rosto: "",       // quadro 4: foto de quem conta a história
+  dvideo1: "", dvideo2: "", dvideo3: "",   // quadro 6: depoimentos em vídeo
+  print1: "", print2: "", print3: ""       // quadro 8: prints de mensagens
+};
+const HISTORIA = "";            // quadro 5: a história real. Pode usar <p>parágrafo</p>
+const DEPOIMENTOS = [];         // quadro 7. Ex.: [{texto:"...", nome:"Maria, 61 anos, Recife"}] só reais e autorizados
+const PAGINAS = ["","","","","","","",""];   // quadro 9: número da página de cada tópico, na ordem
+const VALORES = null;           // quadro 10. Ex.: {plano:"47",audio:"27",respostas:"27",bonus:"19"} só se vender separado por esse preço
+
+if (PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL_ID); fbq('track', 'PageView');
+}
+const px=(n,d,std)=>{try{if(typeof fbq==="function")fbq(std?"track":"trackCustom",n,d||{});}catch(e){}};
+
+/* ===== Respostas e textos no masculino/feminino ===== */
+const R={};
+const F=()=>R.quem==="filha";
+const t=s=>s.replace(/\{([^|}]*)\|([^}]*)\}/g,(_,m,f)=>F()?f:m);   // {ele|ela}
+const tem=(k,v)=>(R[k]||[]).includes(v);
+
+/* ===== Perguntas ===== */
+const Q=[
+ {k:"quem",tipo:"um",h:"Primeiro: de quem a gente está falando?",
+  o:[["filho","Do meu filho"],["filha","Da minha filha"],["varios","De mais de um. Vou pensar em quem dói mais"]]},
+ {k:"procura",tipo:"um",h:"Quando é que {ele|ela} te procura?",
+  o:[["precisa","Quando precisa de alguma coisa"],["seco","Quase nunca. E quando eu mando, vem um “ok”"],["data","Em aniversário, Natal e olhe lá"],["grita","Procura, mas me trata mal"],["sumiu","Não me procura mais"]]},
+ {k:"pior",tipo:"um",h:"Qual destas dói mais?",sub:"Eu sei que pode ser mais de uma. Vá na que apertou o peito.",
+  o:[["tudo","“Eu dei tudo, e {ele|ela} nem reconhece”"],["outros","“É um doce com todo mundo, menos comigo”"],["sobrei","“Casou, e eu sobrei”"],["culpa","“Joga na minha cara tudo o que eu errei”"],["netos","“Meus netos estão crescendo longe de mim”"]]},
+ {k:"faz",tipo:"varios",h:"E o que você ainda faz, mesmo magoada?",sub:"Sem julgamento. Marque tudo, porque isso entra no seu resultado.",
+  o:[["bomdia","Mando mensagem primeiro, sempre"],["pix","Empresto dinheiro ou pago conta"],["largo","Largo tudo quando {ele|ela} chama"],["online","Fico olhando se {ele|ela} está online"],["desculpa","Peço desculpa sem nem saber do quê"],["finjo","Digo para os outros que está tudo bem"],["nada","Nada disso. Já parei"]]},
+ {k:"nao",tipo:"um",h:"O que acontece quando você diz “não”?",
+  o:[["some","{Ele|Ela} some por uns dias"],["grita","{Ele|Ela} grita ou me ofende"],["culpa","Eu fico com culpa e acabo cedendo"],["aceita","{Ele|Ela} aceita"],["nunca","Olha, eu nunca digo não"]]},
+ {k:"tempo",tipo:"um",h:"Há quanto tempo você vive isso?",
+  o:[["1a","Menos de 1 ano"],["3a","De 1 a 3 anos"],["5a","De 3 a 5 anos"],["mais","Mais de 5 anos"]]},
+ {k:"_migalha",tipo:"info"},
+ {k:"noite",tipo:"um",h:"De madrugada, qual pensamento volta?",
+  o:[["errei","“Onde foi que eu errei?”"],["lembra","“Será que {ele|ela} lembra de mim?”"],["doente","“Se eu ficar doente, quem vem?”"],["raiva","Sinto raiva. E depois, culpa por sentir raiva"]]},
+ {k:"junto",tipo:"varios",h:"Tem mais alguma coisa nessa história?",sub:"Isso muda o que é seguro fazer agora.",
+  o:[["fe","Minha fé é o que me segura"],["mora","{Ele|Ela} mora comigo"],["depende","{Ele|Ela} depende do meu dinheiro"],["saude","{Ele|Ela} enfrenta vício ou problema de saúde mental"],["agressao","Já me bateu, me ameaçou ou pegou dinheiro meu"],["nada","Nada disso"]]},
+ {k:"quer",tipo:"um",h:"Última. O que você quer de volta?",
+  o:[["paz","Meu sono e a minha paz"],["respeito","Respeito"],["nao","Conseguir dizer não sem culpa"],["vida","A minha vida"]]},
+ {k:"_load",tipo:"load"},
+ {k:"_res",tipo:"res"},
+ {k:"_oferta",tipo:"oferta"}
+];
+
+/* ===== As 6 migalhas ===== */
+const T={
+ ok:{n:"Migalha do “Ok”",d:"Você manda carinho. Volta um “ok”. E aquele “ok” te segura até a semana que vem.",
+  prende:"Uma resposta curta parece um começo. Aí você manda outra, para ver se agora vem mais. Quase nunca vem.",
+  passo:"Pare de ser sempre a primeira. Mande esta, uma vez só, e deixe a próxima com {ele|ela}.",
+  msg:"{Filho|Filha}, não vou mais mandar mensagem todo dia. Não é castigo. Quando quiser conversar, eu gosto de te ouvir."},
+ pix:{n:"Migalha do Pix",d:"O telefone toca e o coração dispara. É {ele|ela}! E no meio da conversa vem o pedido.",
+  prende:"Enquanto precisa, {ele|ela} aparece. Então você paga também para não perder a ligação.",
+  passo:"No próximo pedido, separe o dinheiro do carinho. Diga não para um e deixe o outro de pé.",
+  msg:"Dessa vez não vou poder ajudar com dinheiro. Se quiser vir tomar um café, a porta está aberta."},
+ culpa:{n:"Migalha da Culpa",d:"Toda conversa termina no que você errou lá atrás. E você aceita, porque pelo menos {ele|ela} está falando com você.",
+  prende:"Você pede desculpa de novo, na esperança de um dia ser suficiente. Só que ninguém disse qual é a conta.",
+  passo:"Ouça com respeito, reconheça uma vez o que foi seu e não aceite o grito como pagamento.",
+  msg:"Eu ouvi você. O que foi erro meu, eu sinto muito, de verdade. Mas gritando eu não continuo a conversa."},
+ visita:{n:"Migalha da Visita",d:"Você vê {seu filho|sua filha} quando dá, quando deixam, quando sobra um domingo. E desmarca a sua vida inteira para caber.",
+  prende:"Como a visita é rara, você aceita qualquer hora e engole qualquer coisa para não estragar.",
+  passo:"Pare de ficar de plantão. Tenha um compromisso seu e proponha outro dia, sem indireta.",
+  msg:"Nesse domingo eu já tenho compromisso. Vamos marcar outro dia? Escolham vocês e me avisem."},
+ grito:{n:"Migalha com Grito",d:"{Ele|Ela} procura, sim. Mas vem com patada, com deboche, com porta batendo.",
+  prende:"Você aguenta porque pensa: “pelo menos veio”. E aí o desrespeito vira o preço da visita.",
+  passo:"Diga uma frase curta, com voz baixa, e encerre. Sem explicar, sem discutir.",
+  msg:"Assim eu não converso. Quando você estiver mais {calmo|calma}, me liga."},
+ lembranca:{n:"Migalha da Lembrança",d:"{Ele|Ela} sumiu. E você vive do que sobrou: a foto, o áudio antigo, a bolinha verde do “online”.",
+  prende:"Cada olhada no celular dá um segundo de esperança e uma hora de tristeza.",
+  passo:"Aqui não tem mensagem para mandar. Tem uma frase para você usar quando perguntarem, sem mentir e sem se explicar.",
+  msg:"A gente não está se falando agora, e eu prefiro não comentar. Mas me conta de você."}
+};
+function tipo(){
+  if(R.procura==="grita") return "grito";
+  if(R.procura==="sumiu") return "lembranca";
+  if(R.procura==="precisa") return "pix";
+  if(R.pior==="culpa") return "culpa";
+  if(R.pior==="sobrei"||R.pior==="netos"||R.procura==="data") return "visita";
+  return "ok";
+}
+/* Quanto ela corre atrás: soma simples das respostas, de 1 a 10 */
+function peso(){
+  let p=1+(R.faz||[]).filter(v=>v!=="nada").length;
+  p+={some:1,grita:1,culpa:2,nunca:3,aceita:0}[R.nao]||0;
+  return Math.min(10,p);
+}
+const agressao=()=>tem("junto","agressao");
+
+/* ===== Motor ===== */
+const app=document.getElementById("app"),prog=document.getElementById("prog"),voltar=document.getElementById("voltar"),passo=document.getElementById("passo");
+const perg=Q.filter(q=>q.k[0]!=="_"); let i=0, relogio=null, iniciou=false;
+function ir(n){
+  clearInterval(relogio); i=n; const q=Q[i];
+  app.innerHTML=""; document.querySelectorAll(".fixa").forEach(e=>e.remove());
+  const np=perg.indexOf(q);
+  passo.textContent=np>=0?`Pergunta ${np+1} de ${perg.length}`:"";
+  prog.style.width=Math.round(100*i/(Q.length-2))+"%";
+  voltar.style.visibility=i>0&&q.tipo!=="load"?"visible":"hidden";
+  document.getElementById("topo").style.display=q.tipo==="oferta"?"none":"";
+  ({um:rUm,varios:rVarios,info:rInfo,load:rLoad,res:rRes,oferta:rOferta})[q.tipo](q);
+  scrollTo(0,0);
+}
+voltar.onclick=()=>{let j=i-1;while(j>0&&Q[j].tipo==="load")j--;ir(j);};
+const add=h=>app.insertAdjacentHTML("beforeend",h);
+const titulo=q=>add(`<h2>${t(q.h)}</h2>${q.sub?`<p class="sub">${t(q.sub)}</p>`:""}`);
+/* 10 ganchos para teste: o anúncio ou a bio aponta para ?h=1 até ?h=10 */
+const GANCHOS={
+ 1:"Pare de mandar bom dia para filho <em>que te responde “ok”.</em>",
+ 2:"Seu filho só aparece <em>quando precisa de Pix?</em>",
+ 3:"Te desafio a ficar 3 dias sem procurar o seu filho. <em>Só 3.</em>",
+ 4:"Seu filho casou <em>e você virou visita?</em>",
+ 5:"Ele é um doce com a sogra, com o chefe e com os amigos. <em>Com você, vem patada.</em>",
+ 6:"Achou que era só na sua casa? <em>1 em cada 10 pessoas vive um afastamento assim.</em>",
+ 7:"Amar o seu filho é bonito. <em>Mendigar o amor dele, não.</em>",
+ 8:"Quando seu filho pedir dinheiro de novo, <em>responda só uma frase.</em>",
+ 9:"Se você só vê os netos quando precisam de babá, <em>presta atenção.</em>",
+ 10:"Imagina seu filho ligando e você dizendo: <em>“agora não posso, te ligo depois”.</em>"
+};
+const hq=new URLSearchParams(location.search).get("h"), H=GANCHOS[hq]?hq:"1";
+function abertura(){
+  add(`<p class="sub" style="margin-bottom:8px">Teste de 2 minutos para mães de filhos adultos</p><h1>${GANCHOS[H]}</h1><p>Responda 9 perguntas, descubra o que te faz correr atrás e receba <b>uma frase pronta para usar hoje</b>.</p>`);
+  add(`<div class="chat" role="img" aria-label="Exemplo de conversa em que a mãe manda carinho e recebe um ok"><p class="dia">Exemplo</p><div class="b">Bom dia, meu filho! Dormiu bem? Deus te abençoe<small>07:12</small></div><div class="b">Fiz aquele bolo que você gosta. Guardei um pedaço<small>16:40</small></div><div class="b ele">ok<small>22:58</small></div></div>`);
+}
+function quadro(n,tit,itens,alto){ return MOSTRAR_QUADROS?`<div class="q${alto?" alto":""}"><b class="n">QUADRO ${n}</b><strong>${tit}</strong><ul>${itens.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""; }
+function midia(k,alt,vazio){ const f=MIDIA[k]; if(!f) return vazio; return /\.(mp4|webm|mov)$/i.test(f)?`<video class="midia" src="${f}" controls playsinline preload="metadata"></video>`:`<img class="midia" src="${f}" alt="${alt}" loading="lazy">`; }
+function rUm(q){
+  if(i===0) abertura();
+  titulo(q);
+  q.o.forEach(([v,x])=>{
+    const b=document.createElement("button"); b.className="opt"+(R[q.k]===v?" sel":""); b.innerHTML=`<span class="ck"></span><span>${t(x)}</span>`;
+    b.onclick=()=>{R[q.k]=v; if(!iniciou){iniciou=true;px("QuizIniciado",{gancho:H});} app.querySelectorAll(".opt").forEach(o=>{o.classList.remove("sel");o.disabled=true;}); b.classList.add("sel"); const de=i; setTimeout(()=>{if(i===de)ir(i+1);},220);};
+    app.append(b);
+  });
+  if(i===0) add(`<p class="mini" style="margin-top:14px">É de graça. Não peço seu nome nem seu telefone, e seu filho não fica sabendo.</p>`);
+}
+function rVarios(q){
+  titulo(q); const sel=new Set(R[q.k]||[]);
+  q.o.forEach(([v,x])=>{
+    const b=document.createElement("button"); b.className="opt multi"; b.dataset.v=v; b.innerHTML=`<span class="ck"></span><span>${t(x)}</span>`;
+    b.onclick=()=>{ if(sel.has(v))sel.delete(v); else{ if(v==="nada")sel.clear(); else sel.delete("nada"); sel.add(v);} pinta(); };
+    app.append(b);
+  });
+  add(`<button class="btn">Continuar</button>`); const go=app.querySelector(".btn");
+  function pinta(){app.querySelectorAll(".opt").forEach(b=>{const s=sel.has(b.dataset.v);b.classList.toggle("sel",s);b.setAttribute("aria-pressed",s);});go.disabled=!sel.size;}
+  go.onclick=()=>{R[q.k]=[...sel];ir(i+1);}; pinta();
+}
+function rInfo(){
+  const abre=tem("faz","pix")?"Você paga a conta e fica esperando um “obrigado”.":tem("faz","largo")?"Você larga tudo quando {ele|ela} chama.":tem("faz","bomdia")?"Você manda a primeira mensagem. Sempre você.":tem("faz","online")?"Você olha a bolinha verde e espera.":tem("faz","desculpa")?"Você pede desculpa sem saber do quê.":tem("faz","finjo")?"Você diz para todo mundo que está tudo bem.":"Você já parou de correr. Mas ainda dói.";
+  add(t(`<h2>Agora presta atenção nesta parte</h2><p>${abre}</p><p>E não é porque você é boba. É porque, de vez em quando, <b>vem alguma coisa</b>.</p>
+  <div class="chat"><div class="b ele">oi mãe, tudo bem?</div></div>
+  <p>Pronto. O coração acende. E você espera mais um mês.</p>
+  <div class="card"><h3>Isso é a Migalha</h3><p>Se nunca viesse nada, você já teria parado de esperar. O que prende é o pouquinho que vem às vezes.</p><p>É igual quem pesca. Um peixe a cada dez dias já faz a pessoa voltar para o rio.</p></div>
+  <p>Migalha não mata a fome. Só faz você continuar na mesa.</p>
+  <p>Por isso “deixa pra lá” não funciona. O que funciona é ter uma regra simples para a hora em que a mão vai no celular.</p><div class="card"><h3>A Regra do Ninho</h3><p><b>Ninho não voa atrás de passarinho.</b> Você chamou? Agora é a vez {dele|dela}. Não chame duas vezes seguidas.</p><p>Mandou uma mensagem? A próxima é {dele|dela}. Convidou uma vez? Agora {ele|ela} propõe o dia.</p><p>E ninho também não se fecha: se {ele|ela} vier, a porta está aberta.</p><p class="mini">Doença, emergência ou risco não entram na regra. Nesses casos, procure {seu filho|sua filha} na hora.</p></div>
+  <div class="card"><h3>E não, não é só na sua casa</h3><p>Em uma pesquisa nacional nos Estados Unidos, com mais de 1.300 pessoas, <b>1 em cada 10</b> disse estar afastada de um pai, mãe ou filho.</p><p class="mini">Karl Pillemer, Universidade Cornell, 2020.</p></div>
+  <button class="btn">Descobrir a minha migalha</button>`));
+  app.querySelector(".btn").onclick=()=>ir(i+1);
+}
+function rLoad(){
+  const p=["Vendo de quem é a vez","Achando a migalha que te prende","Separando a sua frase de hoje"];
+  add(`<h2>Calma, já estou separando a sua frase</h2><ul class="carrega">${p.map(x=>`<li>${x}</li>`).join("")}</ul>`);
+  const li=app.querySelectorAll("li"); let n=0;
+  relogio=setInterval(()=>{ if(n<li.length) li[n++].classList.add("ok"); else ir(i+1); },700);
+}
+function rRes(){
+  const k=tipo(),x=T[k],p=peso(); px("QuizConcluido",{tipo:k,gancho:H});
+  if(agressao()){
+    add(t(`<h2>Antes de qualquer coisa: isso não é ingratidão</h2><div class="card"><p>Bater, ameaçar ou pegar o seu dinheiro é violência, mesmo quando vem de {um filho|uma filha}. E não é culpa sua.</p><p>Uma frase pronta não resolve isso, e enfrentar {ele|ela} sozinha pode ser perigoso. Por isso não vou te oferecer nada aqui.</p></div>
+    <div class="card"><h3>Quem pode te ajudar agora, de graça</h3><ul class="lista"><li><b>190</b><span>Polícia, se houver perigo neste momento.</span></li><li><b>Disque 100</b><span>Violência contra pessoa idosa. Funciona 24 horas.</span></li><li><b>Ligue 180</b><span>Atendimento à mulher. Funciona 24 horas.</span></li><li><b>188</b><span>CVV, para conversar quando a tristeza estiver pesada demais.</span></li></ul></div>
+    <p>Se puder, conte hoje para uma pessoa de confiança.</p>`));
+    return;
+  }
+  const leitura=p>=7?"Você está segurando essa relação praticamente sozinha. Não é à toa que está cansada.":p>=4?"Você ainda corre bastante. E cada corrida custa um pedaço do seu dia.":"Você já corre pouco. Falta parar de doer.";
+  add(t(`<div class="tipo"><p>O que te prende é a</p><h2>${x.n}</h2><p>${x.d}</p></div>
+  <div class="card"><h3>Quanto você corre atrás: ${p} de 10</h3><div class="peso"><span style="width:${p*10}%"></span></div><p>${leitura}</p><p class="mini">É uma soma do que você marcou. Não é teste psicológico.</p></div>
+  <div class="card"><h3>Por que ela prende</h3><p>${x.prende}</p></div>
+  <div class="card"><h3>Seu passo de hoje</h3><p>${x.passo}</p><div class="chat" style="margin-top:14px"><div class="b">${x.msg}</div></div><p class="mini" style="margin-top:12px">Essa é sua, pode copiar. Troque as palavras pelo seu jeito de falar.</p></div>
+  ${H==="8"&&k!=="pix"?`<div class="card"><h3>E a frase do dinheiro, como prometido</h3><div class="chat"><div class="b">${T.pix.msg}</div></div></div>`:""}
+  ${H==="9"&&k!=="visita"?`<div class="card"><h3>E para quando chamarem você de última hora</h3><div class="chat"><div class="b">Hoje eu não consigo ficar com as crianças. Me avisando antes, eu me organizo e fico com gosto.</div></div></div>`:""}
+  ${tem("junto","saude")?`<div class="card"><h3>Um cuidado no seu caso</h3><p>Com vício ou problema de saúde mental, não corte o contato de repente. Procure o CAPS da sua cidade ou um profissional. Se {ele|ela} falar em se machucar, ligue 192 ou 188.</p></div>`:""}
+  <p>Pronto, você chamou. <b>Agora é a vez {dele|dela}.</b></p>
+  ${midia("resultado","Vídeo sobre a sua migalha",quadro(1,"Vídeo curto de 30 a 45 segundos",["Quem grava: a mesma mulher do vídeo principal","Em pé, no celular, na vertical","Fala: “Se deu essa migalha para você, não se assuste. Agora vem a parte difícil: esperar a vez dele.”","Termina apontando para o botão"]))}
+  <h2>Mas calma. Mandar é a parte fácil.</h2>
+  <p>Difícil é aguentar o silêncio que vem depois dela.</p>
+  <p>É no terceiro dia, umas dez da noite, que a mão vai sozinha para o celular. “Só um oizinho. Só para saber se está bem.”</p>
+  <p>E pronto. Você chamou duas vezes seguidas.</p>
+  <button class="btn">Ver como esperar a vez {dele|dela}</button>`));
+  app.querySelector(".btn").onclick=()=>ir(i+1);
+}
+function linkCheckout(){ if(!CHECKOUT_URL)return "#"; const u=new URL(CHECKOUT_URL); new URLSearchParams(location.search).forEach((v,k)=>{if(k!=="ver")u.searchParams.set(k,v);}); return u.toString(); }
+function rOferta(){
+  px("ViewContent",{content_name:"Dona do Ninho",value:+PRECO,currency:"BRL"},true);
+  const fez=!!R.procura,x=T[tipo()],cta=(id,x)=>`<a class="btn" href="${linkCheckout()}" data-botao="${id}">${x||"Quero parar de correr atrás"}</a>`;
+  const pediu={paz:"Você me disse que quer de volta o seu sono e a sua paz. É por aí que o plano começa.",respeito:"Você me disse que quer respeito. Ele começa no que você para de aceitar.",nao:"Você me disse que quer dizer não sem culpa. Aqui o “não” já vem escrito.",vida:"Você me disse que quer a sua vida de volta. A terceira semana é inteira sobre isso."}[R.quer]||"";
+  const TOP=["A frase curta para o pedido de dinheiro que não vira briga","O que fazer às dez da noite do terceiro dia, quando bate a vontade de mandar “só um oizinho”","Os 3 casos em que a Regra do Ninho não vale, e você deve procurar na hora","O que dizer quando jogam na sua cara o que você errou","Aniversário, Natal e Dia das Mães: de quem é a vez?","Como responder quando perguntam “e o seu filho?”, sem mentir e sem chorar","A nora, o genro e os netos: o que está na sua mão e o que não está","E se ele voltar? O erro que faz tudo começar de novo"];
+  const topicos=TOP.map((x,n)=>PAGINAS[n]||MOSTRAR_QUADROS?`<li>${x} <span class="pg">pág. ${PAGINAS[n]||"?"}</span></li>`:`<li>${x}</li>`).join("");
+  const depo=DEPOIMENTOS.length?DEPOIMENTOS.map(d=>`<div class="depo"><p>“${d.texto}”</p><p class="mini">${d.nome}</p></div>`).join(""):"";
+  const videosD=[1,2,3].map(n=>midia("dvideo"+n,"Depoimento em vídeo",quadro("6."+n,["Depoimento em vídeo: a noite","Depoimento em vídeo: o dinheiro","Depoimento em vídeo: a culpa"][n-1],[["Mãe que ficava acordada olhando o celular"],["Mãe que não conseguia dizer não"],["Mãe que se culpava por tudo"]][n-1].concat(["20 a 40 segundos, gravado por ela mesma","Pergunte: como era antes? O que você fez? O que mudou em você?"])))).join("");
+  const prints=[1,2,3].map(n=>midia("print"+n,"Mensagem recebida de uma compradora",quadro("8."+n,"Print de mensagem real",["WhatsApp ou direct de quem usou o plano","Cubra nome, foto e telefone","Peça autorização por escrito antes"]))).join("");
+  const temProva=MOSTRAR_QUADROS||depo||videosD||prints;
+  const hist=HISTORIA||quadro(5,"A história real de quem criou o plano",["De 150 a 250 palavras, em primeira pessoa","Uma cena só, com lugar e hora. Ex.: a noite em que percebeu que só ela ligava","O que ela tentou e não deu certo","Como chegou na ideia de “uma vez de cada um”","O que mudou nela, não no filho","Tem que ser verdade: sua, da sua família ou da criadora"],true);
+  add(t(`
+  <section data-secao="topo">
+   <p class="sub" style="margin-bottom:8px">${fez?`Para quem vive de ${x.n}`:"Para mães de filhos adultos que cansaram de ouvir “deixa pra lá”"}</p>
+   <h1>A Regra do Ninho: pare de correr atrás {do seu filho|da sua filha} em 21 dias, <em>sem deixar de amar</em></h1>
+   <p>Mesmo que {ele|ela} só responda “ok”. Mesmo que você já tenha tentado parar.</p>
+   ${midia("video","Vídeo de apresentação",quadro(2,"Vídeo principal, de 60 a 90 segundos",["Quem grava: mãe de 50 a 65 anos, na cozinha, com luz de janela","Vertical, com legenda grande. Muita gente assiste sem som","Ordem: o “ok”, a migalha, a Regra do Ninho, o convite","Sem dizer que comprou, se ela não comprou"],true))}
+   <p><b>Sem</b> implorar. <b>Sem</b> bloquear. <b>Sem</b> textão. <b>Sem</b> brigar com ninguém.</p>
+   ${pediu?`<p>${pediu}</p>`:""}
+   ${midia("produto","Plano Dona do Ninho",quadro(3,"Imagem do produto",["Um celular com a capa do plano e um fone ao lado, para mostrar o áudio","Capa: “Dona do Ninho, 21 dias”, em letra grande","Quadrada, 1080 por 1080. Dá para fazer no Canva"]))}
+   <div class="card"><div class="preco">R$ ${PRECO}</div><p class="mini">Uma vez só, sem mensalidade. Chega na hora no seu e-mail.</p>${cta("topo")}<p class="mini">${GARANTIA} dias de garantia, e você fica com o material. Ninguém da sua família é avisado.</p></div>
+   <div class="card"><h3>Vai tudo junto</h3><ul class="lista">
+    <li><b>Plano Dona do Ninho, 21 dias</b><span>Um passo por dia, em 10 minutos.</span></li>
+    <li><b>O plano em áudio</b><span>Para ouvir lavando a louça.</span></li>
+    <li><b>30 respostas prontas</b><span>Para grosseria, dinheiro, culpa, datas e silêncio.</span></li>
+    <li><b>Bônus: áudio da madrugada</b><span>Para quando vem o “onde foi que eu errei?”.</span></li>
+    <li><b>Bônus: caderno de orações da mãe</b><span>Se não for da sua fé, é só pular.</span></li>
+    <li><b>Bônus: e se {ele|ela} voltar?</b><span>Como receber sem começar tudo de novo.</span></li>
+   </ul></div>
+  </section>
+
+  ${hist||MIDIA.rosto?`<section data-secao="historia">
+   <h2>De onde veio a Regra do Ninho</h2>
+   ${midia("rosto","Quem criou o plano",quadro(4,"Foto de quem conta a história",["Rosto de verdade, olhando para a câmera","Em casa, com roupa do dia a dia","Não use banco de imagens nem rosto de IA"]))}
+   ${hist}
+  </section>`:""}
+
+  <section data-secao="mecanismo">
+   <h2>O que te prende não é o silêncio. É a migalha.</h2>
+   <p>Se nunca viesse nada, você já teria parado de esperar.</p>
+   <p>Mas às vezes vem. Um “oi, mãe”. Uma foto do neto. Um “ok”.</p>
+   <p>Aí você se enche de esperança, corre atrás, leva silêncio, se culpa. E espera a próxima.</p>
+   <p><b>Por isso “deixa pra lá” nunca funcionou.</b> Falaram para você parar de sentir. Ninguém disse o que fazer com a mão, às dez da noite, com o celular do lado.</p>
+   <p>A Regra do Ninho diz: <b>ninho não voa atrás de passarinho.</b> Você chamou, agora é a vez {dele|dela}. Só isso. Não precisa ter raiva, não precisa explicar, não precisa deixar de amar.</p>
+  </section>
+
+  <section data-secao="honestidade">
+   <div class="card"><h3>Agora falando sério, antes de você gastar R$ ${PRECO}</h3><p>Este plano não faz {seu filho|sua filha} mudar. Ninguém pode prometer isso, e desconfie de quem promete.</p><p>E se você procura uma prova de que {ele|ela} é ingrat{o|a}, também não é aqui.</p><p>O que muda é a sua parte: parar de correr sozinha.</p></div>
+   ${cta("meio")}
+  </section>
+
+  ${temProva?`<section data-secao="provas">
+   <h2>O que dizem as mães que fizeram</h2>
+   ${videosD}
+   ${depo||[["Dormiu melhor"],["Disse o primeiro não"],["Parou de olhar o “online”"],["Voltou a fazer algo que era dela"],["Achou difícil, mas continuou"]].map((x,n)=>quadro("7."+(n+1),"Depoimento escrito: "+x[0].toLowerCase(),["2 a 4 linhas, com as palavras dela","Nome, idade e cidade. Só com autorização","Fale da mudança dela. Não prometa que o filho volta"])).join("")}
+   ${prints}
+  </section>`:""}
+
+  <section data-secao="plano">
+   <h2>A Regra do Ninho, passo a passo</h2>
+   <div class="card"><ul class="lista">
+    <li><b>1. Pausar</b><span>Dias 1 a 3. Antes de mandar, você olha: quem chamou por último?</span></li>
+    <li><b>2. Achar a migalha</b><span>Dias 4 a 7. Você descobre o que te faz chamar de novo.</span></li>
+    <li><b>3. Chamar uma vez</b><span>Dias 8 a 11. Uma mensagem, um convite ou um não. Curto, com carinho.</span></li>
+    <li><b>4. Esperar vivendo</b><span>Dias 12 a 17. O que colocar no lugar da espera. Se o lugar ficar vazio, a migalha volta.</span></li>
+    <li><b>5. Receber sem correr</b><span>Dias 18 a 21. O que fazer se {ele|ela} vier, e o que fazer se não vier.</span></li>
+   </ul></div>
+  </section>
+
+  <section data-secao="topicos">
+   <h2>Um pouco do que tem lá dentro</h2>
+   ${MOSTRAR_QUADROS&&PAGINAS.some(p=>!p)?quadro(9,"Número da página de cada tópico",["Troque o “?” pela página, quando o plano estiver pronto","Todo tópico daqui precisa existir no plano. Se não existir, apague"]):""}
+   <ul class="simples">${topicos}</ul>
+   ${cta("topicos")}
+  </section>
+
+  <section data-secao="oferta">
+   <h2>Hoje à noite, a mão vai no celular de novo</h2>
+   <p>Você sabe que vai. A diferença é saber de quem é a vez.</p>
+   <div class="card"><h3>Tudo o que você leva</h3>
+   ${VALORES?`<ul class="simples"><li>Plano de 21 dias: R$ ${VALORES.plano}</li><li>Versão em áudio: R$ ${VALORES.audio}</li><li>30 respostas prontas: R$ ${VALORES.respostas}</li><li>Os 3 bônus: R$ ${VALORES.bonus}</li></ul>`:`<ul class="simples"><li>Plano de 21 dias</li><li>Versão em áudio</li><li>30 respostas prontas</li><li>Os 3 bônus</li></ul>`+quadro(10,"Preço de cada item separado",["Só preencha se você vender mesmo cada um por esse valor","Preço inventado é propaganda enganosa. Se não vender separado, deixe sem"])}
+   <div class="preco">R$ ${PRECO}</div><p class="mini">Por que só isso? Porque é digital: não tem papel, não tem frete e não tem mensalidade.</p>${cta("fim","Quero começar hoje à noite")}</div>
+   <div class="card"><h3>Garantia de ${GARANTIA} dias, e o plano fica com você</h3><p>Faça os 21 dias inteiros. Leia tudo, ouça os áudios, use as respostas.</p><p>Se achar que não valeu, mande um e-mail. A gente devolve os R$ ${PRECO}, sem perguntar o motivo, e você ainda fica com o material.</p></div>
+  </section>
+
+  <section data-secao="faq">
+   <h2>O que você deve estar pensando</h2>
+   <details><summary>“Mas eu sou mãe. Mãe não desiste.”</summary><p>E aqui ninguém pede para desistir. Você continua amando e a porta continua aberta. Só para de ficar parada nela o dia inteiro.</p></details>
+   <details><summary>“E se eu parar e {ele|ela} sumir de vez?”</summary><p>Esse medo é real, e ninguém pode garantir o contrário. Por isso o plano não manda sumir nem bloquear. Você avisa com carinho e muda aos poucos.</p></details>
+   <details><summary>“O problema é a nora.” Ou o genro.</summary><p>Pode até ser. Mas nela você não manda. O plano trabalha o que está na sua mão, sem falar mal de ninguém.</p></details>
+   <details><summary>“E se eu errei mesmo?”</summary><p>Toda mãe errou em alguma coisa. O plano mostra como reconhecer o que foi seu uma vez, com sinceridade, e não passar o resto da vida pagando.</p></details>
+   <details><summary>“Não sou boa com tecnologia.”</summary><p>Se você abre e-mail e WhatsApp, consegue. Chega um link no e-mail. Você toca e lê, ou toca e ouve.</p></details>
+   <details><summary>“Isso substitui psicólogo?”</summary><p>Não. É um material educativo. Se a tristeza estiver pesada demais, procure um psicólogo ou ligue 188 (CVV), de graça, 24 horas por dia.</p></details>
+  </section>
+  <section data-secao="ps">
+   <p><b>P.S.</b> Amanhã às sete da manhã você vai pensar em mandar aquele bom dia. Antes, olhe a conversa e veja quem falou por último. Se foi você, <b>já é a vez {dele|dela}.</b></p>
+   <p>Isso você já pode fazer de graça. O plano é para o que vem depois: a noite, a culpa e a vontade de voltar atrás.</p>
+   ${cta("ps")}
+  </section>
+  <p class="rod">Conteúdo educativo. Não substitui acompanhamento psicológico, médico ou jurídico. Os resultados variam de pessoa para pessoa e nada aqui é garantia de reaproximação. Este site não faz parte do Facebook nem da Meta.</p>`));
+  document.body.insertAdjacentHTML("beforeend",`<div class="fixa"><div><b>R$ ${PRECO}</b>${cta("barra","Quero o plano")}</div></div>`);
+  document.querySelectorAll("[data-botao]").forEach(a=>a.addEventListener("click",e=>{ if(!CHECKOUT_URL){e.preventDefault();a.textContent="Checkout em breve";return;} px("InitiateCheckout",{value:+PRECO,currency:"BRL"},true); }));
+  // O rastreio próprio lê as seções ao carregar, por isso entra só quando a oferta existe
+  carregaTrack();
+}
+let trk=false;
+function carregaTrack(){ if(trk||/^(localhost|127\.0\.0\.1|)$/.test(location.hostname))return; trk=true; const s=document.createElement("script"); s.src="/track.js"; document.body.append(s); }
+/* ?ver=oferta abre direto na página de venda */
+ir(new URLSearchParams(location.search).get("ver")==="oferta"?Q.length-1:0);
+</script>
+</body>
+</html>
