@@ -82,7 +82,7 @@ summary{cursor:pointer;font-weight:600;padding:12px 0}
 .q.alto{min-height:300px}
 .midia{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 14px;background:#111}
 .pg{background:#d4d7d6;color:#2b302e!important;border-radius:4px;padding:0 6px;font-size:14px!important;white-space:nowrap}
-.depo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 12px}.depo p{margin:0 0 8px}
+.depo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 12px}.depo p{margin:0 0 8px}.depo .quem{display:flex;align-items:center;gap:14px;margin:0 0 12px}.depo .quem img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}.depo .quem b{display:block}.depo.frase{display:flex;align-items:center;gap:14px;margin:0 0 16px}.depo.frase img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}.depo.frase p{margin:0 0 4px}.depo .estrelas{color:#f0ac1f;font-size:16px;letter-spacing:1px;line-height:1.2}.depo{padding:16px}.depo p{font-size:16px;line-height:1.5;margin:0}.depo b{font-size:16px;line-height:1.3}.depo .quem{gap:12px;margin:0 0 10px}.depo .quem img{width:48px;height:48px}.depo.frase{gap:12px}.depo.frase img{width:48px;height:48px}.depo.frase b{font-size:15px}
 s{color:var(--muted)}
 </style>
 </head>
@@ -114,7 +114,11 @@ const MIDIA = {
   print1: "", print2: "", print3: ""       // quadro 8: prints de mensagens
 };
 const HISTORIA = "";            // quadro 5: a história real. Pode usar <p>parágrafo</p>
-const DEPOIMENTOS = [];         // quadro 7. Ex.: [{texto:"...", nome:"Maria, 61 anos, Recife"}] só reais e autorizados
+const DEPOIMENTOS = [
+  {nome:"Helena M.", texto:"Esse material me fez enxergar algumas atitudes que eu precisava mudar."},
+  {nome:"Maria Aparecida", texto:"O material me ajudo a refletir e entender que ainda posso cuidar desses laço de uma maneira diferente. ❤️"},
+  {nome:"Sônia Regina", texto:"Eu vivia mandando mensagem e esperando um pouco de carinho. Esse material me fez refletir bastante..."}
+];         // quadro 7. Ex.: [{texto:"...", nome:"Maria, 61 anos, Recife"}] só reais e autorizados
 const PAGINAS = ["36", "15", "8", "24", "49", "46", "54", "61"];   // quadro 9: número da página de cada tópico, na ordem
 const VALORES = null;           // quadro 10. Ex.: {plano:"47",respostas:"27",bonus:"19"} só se vender separado por esse preço
 
@@ -327,7 +331,8 @@ function rOferta(){
   const pediu={paz:"Você me disse que quer de volta o seu sono e a sua paz. É por aí que o plano começa.",respeito:"Você me disse que quer respeito. Ele começa no que você para de aceitar.",nao:"Você me disse que quer dizer não sem culpa. Aqui o “não” já vem escrito.",vida:"Você me disse que quer a sua vida de volta. A terceira semana é inteira sobre isso."}[R.quer]||"";
   const TOP=["A frase curta para o pedido de dinheiro que não vira briga","O que fazer às dez da noite do terceiro dia, quando bate a vontade de mandar “só um oizinho”","Os 3 casos em que a Regra do Ninho não vale, e você deve procurar na hora","O que dizer quando jogam na sua cara o que você errou","Aniversário, Natal e Dia das Mães: de quem é a vez?","Como responder quando perguntam “e o seu filho?”, sem mentir e sem chorar","A nora, o genro e os netos: o que está na sua mão e o que não está","E se ele voltar? O erro que faz tudo começar de novo"];
   const topicos=TOP.map((x,n)=>PAGINAS[n]||MOSTRAR_QUADROS?`<li>${x} <span class="pg">pág. ${PAGINAS[n]||"?"}</span></li>`:`<li>${x}</li>`).join("");
-  const depo=DEPOIMENTOS.length?DEPOIMENTOS.map(d=>`<div class="depo"><p>“${d.texto}”</p><p class="mini">${d.nome}</p></div>`).join(""):"";
+  const depo=DEPOIMENTOS.length?DEPOIMENTOS.map(d=>`<div class="depo"><div class="quem">${d.foto?`<img src="${d.foto}" alt="Foto de ${d.nome}" width="64" height="64">`:""}<div><b>${d.nome}</b></div></div><p>${d.texto}</p></div>`).join(""):"";
+  const frase=(nome,texto)=>{const d=DEPOIMENTOS.find(d=>d.nome===nome);return d?`<div class="depo frase">${d.foto?`<img src="${d.foto}" alt="Foto de ${d.nome}" width="52" height="52">`:""}<div><p>“${texto}”</p><b>${d.nome}</b></div></div>`:"";};
   const videosD=[1,2,3].map(n=>midia("dvideo"+n,"Depoimento em vídeo",quadro("6."+n,["Depoimento em vídeo: a noite","Depoimento em vídeo: o dinheiro","Depoimento em vídeo: a culpa"][n-1],[["Mãe que ficava acordada olhando o celular"],["Mãe que não conseguia dizer não"],["Mãe que se culpava por tudo"]][n-1].concat(["20 a 40 segundos, gravado por ela mesma","Pergunte: como era antes? O que você fez? O que mudou em você?"])))).join("");
   const prints=[1,2,3].map(n=>midia("print"+n,"Mensagem recebida de uma compradora",quadro("8."+n,"Print de mensagem real",["WhatsApp ou direct de quem usou o plano","Cubra nome, foto e telefone","Peça autorização por escrito antes"]))).join("");
   const temProva=MOSTRAR_QUADROS||depo||videosD||prints;
@@ -342,6 +347,7 @@ function rOferta(){
    ${pediu?`<p>${pediu}</p>`:""}
    ${midia("produto","Plano Dona do Ninho",quadro(3,"Imagem do produto",["Um celular mostrando a capa do plano, em uma mesa de cozinha","Capa: “Dona do Ninho, 21 dias”, em letra grande","Quadrada, 1080 por 1080. Dá para fazer no Canva"]))}
    <div class="card"><div class="preco">R$ ${PRECO}</div><p class="mini">Uma vez só, sem mensalidade.</p>${cta("topo")}<p class="mini"><b>No Pix, o acesso chega na hora</b> no seu e-mail.</p><p class="mini">${GARANTIA} dias de garantia, e você fica com o material. Ninguém da sua família é avisado.</p></div>
+   ${frase("Maria Aparecida","Comecei a ler sem muita expectativa, mas me identifiquei com cada situação.")}
    <div class="card"><h3>Vai tudo junto</h3><ul class="lista">
     <li><b>Plano Dona do Ninho, 21 dias</b><span>Um passo por dia, em 10 minutos.</span></li>
     <li><b>30 respostas prontas</b><span>Para grosseria, dinheiro, culpa, datas e silêncio.</span></li>
@@ -372,7 +378,7 @@ function rOferta(){
   </section>
 
   ${temProva?`<section data-secao="provas">
-   <h2>O que dizem as mães que fizeram</h2>
+   <h2>O que dizem as mães que leram</h2>
    ${videosD}
    ${depo||[["Dormiu melhor"],["Disse o primeiro não"],["Parou de olhar o “online”"],["Voltou a fazer algo que era dela"],["Achou difícil, mas continuou"]].map((x,n)=>quadro("7."+(n+1),"Depoimento escrito: "+x[0].toLowerCase(),["2 a 4 linhas, com as palavras dela","Nome, idade e cidade. Só com autorização","Fale da mudança dela. Não prometa que o filho volta"])).join("")}
    ${prints}
@@ -402,6 +408,7 @@ function rOferta(){
    <div class="card"><h3>Tudo o que você leva</h3>
    ${VALORES?`<ul class="simples"><li>Plano de 21 dias: R$ ${VALORES.plano}</li><li>30 respostas prontas: R$ ${VALORES.respostas}</li><li>Os 3 bônus: R$ ${VALORES.bonus}</li></ul>`:`<ul class="simples"><li>Plano de 21 dias</li><li>30 respostas prontas</li><li>Os 3 bônus</li></ul>`+quadro(10,"Preço de cada item separado",["Só preencha se você vender mesmo cada um por esse valor","Preço inventado é propaganda enganosa. Se não vender separado, deixe sem"])}
    <div class="preco">R$ ${PRECO}</div><p class="mini">Por que só isso? Porque é digital: não tem papel, não tem frete e não tem mensalidade.</p>${cta("fim","Quero começar hoje à noite")}<p class="mini"><b>No Pix, o acesso chega na hora</b> no seu e-mail.</p></div>
+   ${frase("Helena M.","Hoje entendo que posso demonstrar meu amor sem carregar sozinha toda a responsabilidade pela relação.")}
    <div class="card"><h3>Garantia de ${GARANTIA} dias, e o plano fica com você</h3><p>Faça os 21 dias inteiros. Leia tudo e use as respostas.</p><p>Se achar que não valeu, mande um e-mail. A gente devolve os R$ ${PRECO}, sem perguntar o motivo, e você ainda fica com o material.</p></div>
   </section>
 
